@@ -1,3 +1,5 @@
+package entities;
+
 public class Cliente {
     private static Long SEQUENCIAL = 1L;
     
@@ -7,7 +9,7 @@ public class Cliente {
     private String email;
     private String telefone;
 
-    public Cliente(long id, String cpf, String nome, String email, String telefone){
+    public Cliente(String cpf, String nome, String email, String telefone){
         this.id = SEQUENCIAL++;
         this.cpf = cpf;
         this.nome = nome;

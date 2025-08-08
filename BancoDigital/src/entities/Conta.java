@@ -1,6 +1,6 @@
+package entities;
 
-
-public class Conta implements IConta { 
+public abstract class Conta implements IConta { 
 
     private static final int AGENCIA_PADRAO = 1;
     private static int SEQUENCIAL = 1;
@@ -8,10 +8,12 @@ public class Conta implements IConta {
     protected int agencia;
     protected int numero;
     protected double saldo;
+    protected Cliente cliente;
         
-    public Conta(){
+    public Conta(Cliente cliente){
         this.agencia = AGENCIA_PADRAO;
         this.numero = SEQUENCIAL++;
+        this.cliente = cliente;
     }
 
     @Override 
@@ -36,6 +38,14 @@ public class Conta implements IConta {
     public void transferir(double valor, IConta contaDestino){
         this.sacar(valor);
         contaDestino.depositar(valor);
+    }
+
+    protected void imprimirInfosComuns() {
+        System.out.printf("Agência: %d%n", this.agencia);
+        System.out.printf("Número: %d%n", this.numero);
+        System.out.printf("Titular: %s%n", this.cliente.getNome());
+        System.out.printf("CPF: %s%n", this.cliente.getCpf());
+        System.out.printf("Saldo: %.2f%n", this.saldo);        
     }
 
 }

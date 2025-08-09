@@ -1,5 +1,8 @@
 package entities;
 
+import lombok.Data;
+
+@Data
 public class Cliente {
     private static Long SEQUENCIAL = 1L;
     
@@ -17,7 +20,7 @@ public class Cliente {
         this.telefone = telefone;
     }
 
-    public long getId(){
+    /*public long getId(){
         return id;
     }
     
@@ -51,7 +54,7 @@ public class Cliente {
 
     public void setTelefone(String telefone){
         this.telefone = telefone;
-    }
+    } 
 
     @Override
     public int hashCode() {
@@ -73,6 +76,6 @@ public class Cliente {
         if (id != other.id)
             return false;
         return true;
-    }
+    }*/
 
 }

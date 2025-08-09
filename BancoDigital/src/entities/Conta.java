@@ -1,5 +1,8 @@
 package entities;
 
+import lombok.Getter;
+
+@Getter
 public abstract class Conta implements IConta { 
 
     private static final int AGENCIA_PADRAO = 1;
@@ -10,7 +13,7 @@ public abstract class Conta implements IConta {
     protected double saldo;
     protected Cliente cliente;
         
-    public int getAgencia() {
+    /*public int getAgencia() {
         return agencia;
     }
 
@@ -24,7 +27,7 @@ public abstract class Conta implements IConta {
 
     public Cliente getCliente() {
         return cliente;
-    }
+    }*/
 
     public Conta(Cliente cliente){
         this.agencia = AGENCIA_PADRAO;

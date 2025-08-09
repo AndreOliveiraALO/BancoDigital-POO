@@ -10,6 +10,22 @@ public abstract class Conta implements IConta {
     protected double saldo;
     protected Cliente cliente;
         
+    public int getAgencia() {
+        return agencia;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
     public Conta(Cliente cliente){
         this.agencia = AGENCIA_PADRAO;
         this.numero = SEQUENCIAL++;
@@ -46,6 +62,31 @@ public abstract class Conta implements IConta {
         System.out.printf("Titular: %s%n", this.cliente.getNome());
         System.out.printf("CPF: %s%n", this.cliente.getCpf());
         System.out.printf("Saldo: %.2f%n", this.saldo);        
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + agencia;
+        result = prime * result + numero;
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Conta other = (Conta) obj;
+        if (agencia != other.agencia)
+            return false;
+        if (numero != other.numero)
+            return false;
+        return true;
     }
 
 }
